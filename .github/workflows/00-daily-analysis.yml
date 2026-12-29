@@ -4,8 +4,8 @@ on:
   # 定时触发（UTC）。本项目按美股 + A 股作息配置，两条 cron 分别对应新闻与个股分析。
   # 如需改时间，务必同步修改下方 step 中判断 github.event.schedule 的字符串。
   schedule:
-    - cron: '0 02 * * 2-6'    # UTC 02:00 = 北京时间 10:00（周二~周六）→ 仅美股时事新闻
-    - cron: '0 03 * * 1-5'    # UTC 03:00 = 北京时间 11:00（周一~周五）→ 美股 + A股 个股分析
+    - cron: '0 01 * * 1-5'    # UTC 01:00 = 北京时间 09:00（周二~周六）→ 仅美股时事新闻
+    - cron: '0 02 * * 1-5'    # UTC 02:00 = 北京时间 10:00（周一~周五）→ 美股 + A股 个股分析
 
   # 手动触发
   workflow_dispatch:
@@ -481,7 +481,7 @@ jobs:
           if [ -n "${STOCK_LIST_CONFIG:-}" ]; then
             export STOCK_LIST="$STOCK_LIST_CONFIG"
           elif [ -z "${STOCK_LIST:-}" ]; then
-            export STOCK_LIST="QQQ,SPX,AAPL,NVDA,MSFT,TSLA,GOOGL,AMZN,META,SOXL,BABA,PDD,MU,INTC,CRCL,510500"
+            export STOCK_LIST="SOXX,AMD,DELL,BABA,PDD,MU,MSTR,CRCL,510500"
           fi
 
           # 处理 LITELLM YAML 配置文件
@@ -500,11 +500,11 @@ jobs:
           RUN_NEWS="false"
           if [ -z "$MODE" ]; then
             case "${{ github.event.schedule }}" in
-              "0 02 * * 2-6")
+              "0 01 * * 1-5")
                 MODE="news-only"
                 RUN_NEWS="true"
                 ;;
-              "0 03 * * 1-5")
+              "0 02 * * 1-5")
                 MODE="stocks-only"
                 ;;
               *)
