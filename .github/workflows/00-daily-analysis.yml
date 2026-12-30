@@ -481,7 +481,7 @@ jobs:
           if [ -n "${STOCK_LIST_CONFIG:-}" ]; then
             export STOCK_LIST="$STOCK_LIST_CONFIG"
           elif [ -z "${STOCK_LIST:-}" ]; then
-            export STOCK_LIST="SOXX,AMD,DELL,BABA,PDD,MU,MSTR,CRCL,510500"
+            export STOCK_LIST="SOXX,AMD,DELL,BABA,PDD,MU,MSTR,CRCL"
           fi
 
           # 处理 LITELLM YAML 配置文件
